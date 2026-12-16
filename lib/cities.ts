@@ -1,4 +1,4 @@
-import type { City } from "@/types/weather";
+import type { City } from "@/types/weather"
 
 export const DEFAULT_CITY: City = {
   id: 3117735,
@@ -8,8 +8,8 @@ export const DEFAULT_CITY: City = {
   country: "España",
   countryCode: "ES",
   admin1: "Comunidad de Madrid",
-  timezone: "Europe/Madrid",
-};
+  timezone: "Europe/Madrid"
+}
 
 export const SUGGESTED_CITIES: readonly City[] = [
   DEFAULT_CITY,
@@ -21,7 +21,7 @@ export const SUGGESTED_CITIES: readonly City[] = [
     country: "México",
     countryCode: "MX",
     admin1: "Ciudad de México",
-    timezone: "America/Mexico_City",
+    timezone: "America/Mexico_City"
   },
   {
     id: 3435910,
@@ -31,7 +31,7 @@ export const SUGGESTED_CITIES: readonly City[] = [
     country: "Argentina",
     countryCode: "AR",
     admin1: "Ciudad Autónoma de Buenos Aires",
-    timezone: "America/Argentina/Buenos_Aires",
+    timezone: "America/Argentina/Buenos_Aires"
   },
   {
     id: 3688689,
@@ -41,7 +41,7 @@ export const SUGGESTED_CITIES: readonly City[] = [
     country: "Colombia",
     countryCode: "CO",
     admin1: "Bogotá D.C.",
-    timezone: "America/Bogota",
+    timezone: "America/Bogota"
   },
   {
     id: 3128760,
@@ -51,7 +51,7 @@ export const SUGGESTED_CITIES: readonly City[] = [
     country: "España",
     countryCode: "ES",
     admin1: "Comunidad Autónoma de Cataluña",
-    timezone: "Europe/Madrid",
+    timezone: "Europe/Madrid"
   },
   {
     id: 1850147,
@@ -61,29 +61,37 @@ export const SUGGESTED_CITIES: readonly City[] = [
     country: "Japón",
     countryCode: "JP",
     admin1: "Tokio",
-    timezone: "Asia/Tokyo",
-  },
-];
+    timezone: "Asia/Tokyo"
+  }
+]
 
 /** Identificador estable para comparar ciudades y como key de React. */
-export function cityKey(city: Pick<City, "id" | "latitude" | "longitude">): string {
-  return `${city.id}:${city.latitude.toFixed(3)},${city.longitude.toFixed(3)}`;
+export function cityKey(
+  city: Pick<City, "id" | "latitude" | "longitude">
+): string {
+  return `${city.id}:${city.latitude.toFixed(3)},${city.longitude.toFixed(3)}`
 }
 
 /** Etiqueta legible de región, sin repetir el nombre de la ciudad. */
 export function getCityRegion(city: City): string {
-  const parts: string[] = [];
-  if (city.admin1 && city.admin1.toLocaleLowerCase("es") !== city.name.toLocaleLowerCase("es")) {
-    parts.push(city.admin1);
+  const parts: string[] = []
+  if (
+    city.admin1 &&
+    city.admin1.toLocaleLowerCase("es") !== city.name.toLocaleLowerCase("es")
+  ) {
+    parts.push(city.admin1)
   }
-  if (city.country) parts.push(city.country);
-  return parts.join(", ") || city.timezone || "Ubicación";
+  if (city.country) parts.push(city.country)
+  return parts.join(", ") || city.timezone || "Ubicación"
 }
 
 /** Región corta para listas compactas (la bandera ya indica el país). */
 export function getCitySubtitle(city: City): string {
-  if (city.admin1 && city.admin1.toLocaleLowerCase("es") !== city.name.toLocaleLowerCase("es")) {
-    return city.admin1;
+  if (
+    city.admin1 &&
+    city.admin1.toLocaleLowerCase("es") !== city.name.toLocaleLowerCase("es")
+  ) {
+    return city.admin1
   }
-  return city.country || city.timezone || "Ubicación";
+  return city.country || city.timezone || "Ubicación"
 }

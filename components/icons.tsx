@@ -1,6 +1,6 @@
-import type { SVGProps } from "react";
+import type { SVGProps } from "react"
 
-type IconProps = Readonly<SVGProps<SVGSVGElement>>;
+type IconProps = Readonly<SVGProps<SVGSVGElement>>
 
 const strokeProps = {
   viewBox: "0 0 24 24",
@@ -9,8 +9,8 @@ const strokeProps = {
   strokeWidth: 1.8,
   strokeLinecap: "round",
   strokeLinejoin: "round",
-  "aria-hidden": true,
-} as const;
+  "aria-hidden": true
+} as const
 
 export function SearchIcon(props: IconProps) {
   return (
@@ -18,7 +18,7 @@ export function SearchIcon(props: IconProps) {
       <circle cx="11" cy="11" r="7" />
       <path d="m16.2 16.2 4.8 4.8" />
     </svg>
-  );
+  )
 }
 
 export function MapPinIcon(props: IconProps) {
@@ -27,7 +27,7 @@ export function MapPinIcon(props: IconProps) {
       <path d="M20 10c0 5.5-8 11-8 11s-8-5.5-8-11a8 8 0 1 1 16 0Z" />
       <circle cx="12" cy="10" r="2.75" />
     </svg>
-  );
+  )
 }
 
 export function HeartIcon(props: IconProps) {
@@ -35,7 +35,7 @@ export function HeartIcon(props: IconProps) {
     <svg {...strokeProps} {...props}>
       <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
     </svg>
-  );
+  )
 }
 
 export function XIcon(props: IconProps) {
@@ -44,7 +44,7 @@ export function XIcon(props: IconProps) {
       <path d="M18 6 6 18" />
       <path d="m6 6 12 12" />
     </svg>
-  );
+  )
 }
 
 export function RefreshIcon(props: IconProps) {
@@ -53,7 +53,7 @@ export function RefreshIcon(props: IconProps) {
       <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" />
       <path d="M21 3v5h-5" />
     </svg>
-  );
+  )
 }
 
 export function WindIcon(props: IconProps) {
@@ -63,7 +63,7 @@ export function WindIcon(props: IconProps) {
       <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
       <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
     </svg>
-  );
+  )
 }
 
 export function DropletIcon(props: IconProps) {
@@ -71,7 +71,7 @@ export function DropletIcon(props: IconProps) {
     <svg {...strokeProps} {...props}>
       <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7Z" />
     </svg>
-  );
+  )
 }
 
 export function ThermometerIcon(props: IconProps) {
@@ -79,7 +79,7 @@ export function ThermometerIcon(props: IconProps) {
     <svg {...strokeProps} {...props}>
       <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
     </svg>
-  );
+  )
 }
 
 export function CloudRainIcon(props: IconProps) {
@@ -90,7 +90,7 @@ export function CloudRainIcon(props: IconProps) {
       <path d="M8 14v6" />
       <path d="M12 16v6" />
     </svg>
-  );
+  )
 }
 
 export function GaugeIcon(props: IconProps) {
@@ -99,7 +99,7 @@ export function GaugeIcon(props: IconProps) {
       <path d="m12 14 4-4" />
       <path d="M3.34 19a10 10 0 1 1 17.32 0" />
     </svg>
-  );
+  )
 }
 
 export function SunIcon(props: IconProps) {
@@ -115,7 +115,7 @@ export function SunIcon(props: IconProps) {
       <path d="m6.35 17.65-1.42 1.42" />
       <path d="m19.07 4.93-1.42 1.42" />
     </svg>
-  );
+  )
 }
 
 export function MoonIcon(props: IconProps) {
@@ -123,7 +123,7 @@ export function MoonIcon(props: IconProps) {
     <svg {...strokeProps} {...props}>
       <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
     </svg>
-  );
+  )
 }
 
 export function SunriseIcon(props: IconProps) {
@@ -138,7 +138,7 @@ export function SunriseIcon(props: IconProps) {
       <path d="M22 22H2" />
       <path d="M16 18a4 4 0 0 0-8 0" />
     </svg>
-  );
+  )
 }
 
 export function SunsetIcon(props: IconProps) {
@@ -153,7 +153,7 @@ export function SunsetIcon(props: IconProps) {
       <path d="M22 22H2" />
       <path d="M16 18a4 4 0 0 0-8 0" />
     </svg>
-  );
+  )
 }
 
 export function LockIcon(props: IconProps) {
@@ -162,7 +162,7 @@ export function LockIcon(props: IconProps) {
       <rect x="4" y="11" width="16" height="10" rx="2" />
       <path d="M8 11V7a4 4 0 0 1 8 0v4" />
     </svg>
-  );
+  )
 }
 
 export function ArrowUpRightIcon(props: IconProps) {
@@ -171,7 +171,7 @@ export function ArrowUpRightIcon(props: IconProps) {
       <path d="M7 17 17 7" />
       <path d="M7 7h10v10" />
     </svg>
-  );
+  )
 }
 
 export function ChevronLeftIcon(props: IconProps) {
@@ -179,7 +179,7 @@ export function ChevronLeftIcon(props: IconProps) {
     <svg {...strokeProps} {...props}>
       <path d="m15 18-6-6 6-6" />
     </svg>
-  );
+  )
 }
 
 export function ChevronRightIcon(props: IconProps) {
@@ -187,7 +187,7 @@ export function ChevronRightIcon(props: IconProps) {
     <svg {...strokeProps} {...props}>
       <path d="m9 18 6-6-6-6" />
     </svg>
-  );
+  )
 }
 
 export function AlertIcon(props: IconProps) {
@@ -197,7 +197,7 @@ export function AlertIcon(props: IconProps) {
       <path d="M12 8v4" />
       <path d="M12 16h.01" />
     </svg>
-  );
+  )
 }
 
 export function PulseLogo({ className }: { readonly className?: string }) {
@@ -213,7 +213,7 @@ export function PulseLogo({ className }: { readonly className?: string }) {
         width="40"
         height="40"
         rx="13"
-        className="fill-[#14212B] dark:fill-[#233a52]"
+        className="fill-ink dark:fill-[#233a52]"
       />
       <circle cx="27.5" cy="13" r="5.5" fill="#FFD166" />
       <path
@@ -224,5 +224,5 @@ export function PulseLogo({ className }: { readonly className?: string }) {
         strokeLinejoin="round"
       />
     </svg>
-  );
+  )
 }

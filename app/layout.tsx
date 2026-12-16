@@ -1,24 +1,24 @@
-import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import "./globals.css";
+import type { Metadata, Viewport } from "next"
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
+import type { ReactNode } from "react"
+import "./globals.css"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+  subsets: ["latin"]
+})
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+  subsets: ["latin"]
+})
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
   weight: "400",
   style: ["normal", "italic"],
-  subsets: ["latin"],
-});
+  subsets: ["latin"]
+})
 
 export const metadata: Metadata = {
   title: "Clima Pulse — El tiempo en cualquier ciudad",
@@ -32,21 +32,21 @@ export const metadata: Metadata = {
       "Clima actual, pronóstico por horas y 7 días, y tus ciudades favoritas en un solo lugar.",
     locale: "es_ES",
     siteName: "Clima Pulse",
-    type: "website",
-  },
-};
+    type: "website"
+  }
+}
 
 export const viewport: Viewport = {
   themeColor: "#f4f1e9",
   colorScheme: "light dark",
   width: "device-width",
-  initialScale: 1,
-};
+  initialScale: 1
+}
 
-const THEME_INIT_SCRIPT = `(function(){try{var k="clima-pulse:theme:v1";var s=localStorage.getItem(k);var t=s==="dark"||s==="light"?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var r=document.documentElement;if(t==="dark")r.classList.add("dark");r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0b1118":"#f4f1e9")}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var k="clima-pulse:theme:v1";var s=localStorage.getItem(k);var t=s==="dark"||s==="light"?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var r=document.documentElement;if(t==="dark")r.classList.add("dark");r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0b1118":"#f4f1e9")}catch(e){}})();`
 
 interface RootLayoutProps {
-  readonly children: ReactNode;
+  readonly children: ReactNode
 }
 
 export default function RootLayout({ children }: RootLayoutProps) {
@@ -61,5 +61,5 @@ export default function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body className="min-h-full font-sans">{children}</body>
     </html>
-  );
+  )
 }
