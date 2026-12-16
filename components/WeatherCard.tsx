@@ -199,7 +199,7 @@ function WeatherError({
           <button
             type="button"
             onClick={onRetry}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink shadow-[0_16px_35px_-18px_rgba(0,0,0,0.5)] transition hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#27435f] active:scale-95"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-[0_16px_35px_-18px_rgba(0,0,0,0.5)] transition hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[#27435f] active:scale-95"
           >
             <RefreshIcon className="h-4 w-4" />
             Reintentar
@@ -277,7 +277,7 @@ export function WeatherCard({
               aria-label={`Guardar ${city.name} en favoritos`}
               className={`group inline-flex h-10 items-center justify-center gap-2 rounded-full border px-3 text-sm font-semibold backdrop-blur-md transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/85 active:scale-95 sm:h-11 sm:px-4 ${
                 isFavorite
-                  ? "border-white bg-white text-ink shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)]"
+                  ? "border-white bg-white text-slate-900 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)]"
                   : "border-white/25 bg-white/10 text-white hover:border-white/45 hover:bg-white/20"
               }`}
             >

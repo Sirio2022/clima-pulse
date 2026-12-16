@@ -4,10 +4,16 @@ import { CitySearch } from "@/components/CitySearch"
 import { FavoriteCities } from "@/components/FavoriteCities"
 import { ForecastList } from "@/components/ForecastList"
 import { WeatherCard } from "@/components/WeatherCard"
-import { ArrowUpRightIcon, PulseLogo } from "@/components/icons"
+import {
+  ArrowUpRightIcon,
+  MoonIcon,
+  PulseLogo,
+  SunIcon
+} from "@/components/icons"
 import { ApiClientError, fetchWeather } from "@/lib/api-client"
 import { DEFAULT_CITY, cityKey } from "@/lib/cities"
 import { removeFavorite, toggleFavorite, useFavorites } from "@/lib/favorites"
+import { toggleTheme, useTheme } from "@/lib/theme"
 import {
   getWeatherInfo,
   getWeatherTheme,
@@ -70,17 +76,42 @@ function PageBackground({ theme }: { readonly theme: WeatherTheme }) {
   )
 }
 
+function ThemeToggle() {
+  const theme = useTheme()
+  const isDark = theme === "dark"
+  const label = isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        toggleTheme()
+      }}
+      aria-label={label}
+      title={label}
+      className="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-full border border-white/80 bg-white/60 px-3 text-[11px] font-semibold text-ink/70 shadow-sm backdrop-blur-md transition hover:border-sky-300 hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream active:scale-95 sm:h-10 sm:px-3.5 sm:text-xs dark:border-white/10 dark:bg-white/5 dark:hover:border-sky-400/50 dark:hover:bg-white/10"
+    >
+      {isDark ? (
+        <SunIcon className="h-4 w-4" />
+      ) : (
+        <MoonIcon className="h-4 w-4" />
+      )}
+      <span className="hidden sm:inline">{isDark ? "Modo claro" : "Modo oscuro"}</span>
+    </button>
+  )
+}
+
 function SiteHeader() {
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
       <Link
         href="/"
         aria-label="Clima Pulse, inicio"
-        className="inline-flex shrink-0 items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
+        className="inline-flex min-w-0 shrink-0 items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
       >
-        <PulseLogo className="size-10 drop-shadow-[0_10px_18px_rgba(20,33,43,0.22)]" />
-        <span className="flex flex-col leading-none">
-          <span className="font-display text-[25px] tracking-[-0.01em] text-ink sm:text-[27px]">
+        <PulseLogo className="size-10 shrink-0 drop-shadow-[0_10px_18px_rgba(20,33,43,0.22)] dark:drop-shadow-[0_10px_18px_rgba(0,0,0,0.55)]" />
+        <span className="flex min-w-0 flex-col leading-none">
+          <span className="truncate font-display text-[25px] tracking-[-0.01em] text-ink sm:text-[27px]">
             Clima Pulse
           </span>
           <span className="mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-ink/40 sm:block">
@@ -89,18 +120,21 @@ function SiteHeader() {
         </span>
       </Link>
 
-      <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/80 bg-white/60 px-3 py-2 text-[11px] font-semibold text-ink/65 shadow-sm backdrop-blur-md sm:px-3.5 sm:text-xs">
-        <span className="relative flex size-2" aria-hidden="true">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
-          <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+      <div className="flex shrink-0 items-center gap-2">
+        <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/80 bg-white/60 px-3 py-2 text-[11px] font-semibold text-ink/65 shadow-sm backdrop-blur-md sm:px-3.5 sm:text-xs dark:border-white/10 dark:bg-white/5">
+          <span className="relative flex size-2" aria-hidden="true">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:hidden" />
+            <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+          </span>
+          <span className="sm:hidden">En vivo</span>
+          <span className="hidden sm:inline">
+            {"Datos en vivo"}
+            <span className="mx-1 text-ink/25">·</span>
+            <span className="font-medium text-ink/45">Open-Meteo</span>
+          </span>
         </span>
-        <span className="sm:hidden">En vivo</span>
-        <span className="hidden sm:inline">
-          {"Datos en vivo"}
-          <span className="mx-1 text-ink/25">·</span>
-          <span className="font-medium text-ink/45">Open-Meteo</span>
-        </span>
-      </span>
+        <ThemeToggle />
+      </div>
     </header>
   )
 }
@@ -120,7 +154,9 @@ function HeroSection({
           </p>
           <h1 className="mt-4 font-display text-[36px] leading-[0.97] tracking-[-0.02em] text-ink min-[400px]:text-[42px] sm:text-[58px] lg:text-[68px]">
             <span className="block">El pulso del cielo,</span>
-            <span className="block italic text-[#1b66c9]">donde estés.</span>
+            <span className="block italic text-[#1b66c9] dark:text-sky-300">
+              donde estés.
+            </span>
           </h1>
           <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-ink/60 sm:text-base">
             Busca cualquier ciudad del mundo, consulta su clima al momento y
@@ -148,7 +184,7 @@ function SiteFooter() {
             href="https://open-meteo.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-ink/70 underline decoration-ink/20 underline-offset-4 transition hover:text-sky-700 hover:decoration-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+            className="inline-flex items-center gap-1 font-semibold text-ink/70 underline decoration-ink/20 underline-offset-4 transition hover:text-sky-700 hover:decoration-sky-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream dark:hover:text-sky-300 dark:hover:decoration-sky-300"
           >
             {"Open-Meteo"}
             <span className="sr-only"> (se abre en una nueva pestaña)</span>

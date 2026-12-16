@@ -118,6 +118,14 @@ export function SunIcon(props: IconProps) {
   );
 }
 
+export function MoonIcon(props: IconProps) {
+  return (
+    <svg {...strokeProps} {...props}>
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+  );
+}
+
 export function SunriseIcon(props: IconProps) {
   return (
     <svg {...strokeProps} {...props}>
@@ -201,7 +209,12 @@ export function PulseLogo({ className }: { readonly className?: string }) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <rect width="40" height="40" rx="13" fill="#14212B" />
+      <rect
+        width="40"
+        height="40"
+        rx="13"
+        className="fill-[#14212B] dark:fill-[#233a52]"
+      />
       <circle cx="27.5" cy="13" r="5.5" fill="#FFD166" />
       <path
         d="M6.5 24h6.2l3.1-7.2 5.2 13 4.2-10.1 2.8 4.3h5.5"

@@ -9,6 +9,7 @@ Aplicación del clima moderna, responsive y lista para desplegar en Vercel. Cons
 - **Pronóstico**: próximas 24 horas con carrusel horizontal y pronóstico de 7 días seleccionable con detalles (sensación, amanecer, atardecer, índice UV, viento y lluvia).
 - **Favoritos en `localStorage`**: guarda, quita y abre ciudades guardadas. Se sincronizan entre pestañas del mismo navegador.
 - **Estados completos**: carga con skeletons, errores con reintento, aviso si falla una actualización y respeto por `prefers-reduced-motion`.
+- **Modo claro y oscuro**: sigue la preferencia del sistema, se cambia con un botón en la cabecera y recuerda la elección en `localStorage`.
 - **Diseño responsive**: pensado para móvil, tablet y escritorio, con Tailwind CSS v4.
 - **TypeScript estricto** y alias `@/*` para todos los imports internos.
 

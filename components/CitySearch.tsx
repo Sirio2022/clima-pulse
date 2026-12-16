@@ -112,7 +112,7 @@ function SuggestionPanel({
             key={city.id}
             type="button"
             onClick={() => onChoose(city)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-ink/8 bg-cream/70 px-3 py-1.5 text-[13px] font-medium text-ink/75 transition hover:border-sky-300 hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+            className="inline-flex items-center gap-1.5 rounded-full border border-ink/8 bg-cream/70 px-3 py-1.5 text-[13px] font-medium text-ink/75 transition hover:border-sky-300 hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:border-white/10 dark:bg-white/5 dark:hover:border-sky-400/60 dark:hover:bg-white/10"
           >
             <span aria-hidden="true">{countryFlag(city.countryCode)}</span>
             {city.name}
@@ -154,7 +154,7 @@ function ErrorPanel({
 }) {
   return (
     <div className="p-5 text-center" role="alert">
-      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
+      <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-400/15 dark:text-amber-300">
         <AlertIcon className="h-5 w-5" />
       </div>
       <p className="mt-3 text-sm font-semibold text-ink">
@@ -165,7 +165,7 @@ function ErrorPanel({
         type="button"
         onMouseDown={preventFocusLoss}
         onClick={onRetry}
-        className="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 active:scale-95"
+        className="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white active:scale-95 dark:bg-sky-600 dark:hover:bg-sky-500 dark:focus-visible:ring-offset-slate-900"
       >
         <RefreshIcon className="h-3.5 w-3.5" />
         Reintentar
@@ -228,7 +228,7 @@ function SearchInputAccessory({
 
   return (
     <kbd
-      className="hidden shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-white/70 px-2 py-1 font-sans text-[11px] font-semibold text-ink/40 shadow-sm sm:inline-flex"
+      className="hidden shrink-0 items-center justify-center rounded-lg border border-ink/10 bg-white/70 px-2 py-1 font-sans text-[11px] font-semibold text-ink/40 shadow-sm sm:inline-flex dark:border-white/10 dark:bg-white/5"
       aria-hidden="true"
     >
       /
@@ -308,7 +308,7 @@ function ResultsList({
               onClick={() => onChoose(city)}
               className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors focus:outline-none ${
                 isActive
-                  ? "bg-ink text-white"
+                  ? "bg-ink text-white dark:bg-sky-600"
                   : "text-ink hover:bg-ink/4.5"
               }`}
             >
@@ -326,7 +326,7 @@ function ResultsList({
                 </span>
                 <span
                   className={`mt-0.5 block truncate text-xs ${
-                    isActive ? "text-white/65" : "text-ink/50"
+                    isActive ? "text-white/65 dark:text-white/80" : "text-ink/50"
                   }`}
                 >
                   {secondary || "Ubicación"}
@@ -531,7 +531,7 @@ export function CitySearch({ onSelectCity }: CitySearchProps) {
     <div className="relative z-40 w-full lg:w-100 lg:shrink-0">
       <form role="search" onSubmit={handleSubmit} noValidate>
         <div ref={containerRef} className="relative" onBlur={handleBlur}>
-          <div className="flex h-14 items-center gap-3 rounded-[22px] border border-white/85 bg-white/80 px-4 shadow-[0_22px_55px_-28px_rgba(20,33,43,0.45)] backdrop-blur-xl transition duration-300 focus-within:border-sky-400/70 focus-within:bg-white/95 focus-within:shadow-[0_26px_60px_-26px_rgba(31,111,214,0.42)] focus-within:ring-4 focus-within:ring-sky-300/20 sm:h-15 sm:px-5">
+          <div className="flex h-14 items-center gap-3 rounded-[22px] border border-white/85 bg-white/80 px-4 shadow-[0_22px_55px_-28px_rgba(20,33,43,0.45)] backdrop-blur-xl transition duration-300 focus-within:border-sky-400/70 focus-within:bg-white/95 focus-within:shadow-[0_26px_60px_-26px_rgba(31,111,214,0.42)] focus-within:ring-4 focus-within:ring-sky-300/20 sm:h-15 sm:px-5 dark:border-white/10 dark:bg-slate-900/75 dark:shadow-[0_22px_55px_-28px_rgba(0,0,0,0.75)] dark:focus-within:border-sky-400/60 dark:focus-within:bg-slate-900/90 dark:focus-within:shadow-[0_26px_60px_-26px_rgba(56,189,248,0.35)]">
             <SearchIcon className="h-5 w-5 shrink-0 text-ink/45" />
             <label htmlFor={inputId} className="sr-only">
               Buscar ciudad
@@ -564,7 +564,7 @@ export function CitySearch({ onSelectCity }: CitySearchProps) {
           </div>
 
           {isOpen ? (
-            <div className="absolute inset-x-0 top-[calc(100%+10px)] z-50 overflow-hidden rounded-3xl border border-white/85 bg-white/95 shadow-[0_32px_80px_-28px_rgba(20,33,43,0.5)] backdrop-blur-2xl">
+            <div className="absolute inset-x-0 top-[calc(100%+10px)] z-50 overflow-hidden rounded-3xl border border-white/85 bg-white/95 shadow-[0_32px_80px_-28px_rgba(20,33,43,0.5)] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/95 dark:shadow-[0_32px_80px_-28px_rgba(0,0,0,0.8)]">
               <SearchDropdownPanel
                 isSearching={isSearching}
                 isLoading={isLoading}

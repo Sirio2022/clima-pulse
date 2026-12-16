@@ -9,6 +9,7 @@ import {
   formatTemperature,
   formatUvIndex,
 } from "@/lib/format";
+import { useTheme } from "@/lib/theme";
 import { getWeatherInfo } from "@/lib/weather-codes";
 import type {
   DailyForecast,
@@ -43,7 +44,7 @@ interface DayDetailsProps {
 }
 
 const SCROLL_BUTTON_CLASS =
-  "flex h-8 w-8 items-center justify-center rounded-full border border-ink/8 bg-white/65 text-ink/60 transition hover:border-sky-300 hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 active:scale-95";
+  "flex h-8 w-8 items-center justify-center rounded-full border border-ink/8 bg-white/65 text-ink/60 transition hover:border-sky-300 hover:bg-white hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 active:scale-95 dark:border-white/10 dark:bg-white/5 dark:hover:border-sky-400/50 dark:hover:bg-white/10";
 
 const FORECAST_SKELETON_HOURS = [
   "hour-1",
@@ -72,7 +73,7 @@ const HOURS_SCROLL_RATIO = 0.7;
 function DetailItem({ icon, label, value }: DetailItemProps) {
   return (
     <div className="flex min-w-0 items-start gap-2.5">
-      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-white/75 text-ink/55">
+      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-white/75 text-ink/55 dark:bg-white/10">
         {icon}
       </span>
       <div className="min-w-0">
@@ -90,7 +91,7 @@ function ForecastSkeleton() {
     <section
       aria-busy="true"
       aria-label="Cargando pronóstico"
-      className="rounded-[34px] border border-white/80 bg-white/70 p-5 shadow-card backdrop-blur-xl sm:p-8"
+      className="rounded-[34px] border border-white/80 bg-white/70 p-5 shadow-card backdrop-blur-xl sm:p-8 dark:border-white/10 dark:bg-slate-900/70"
     >
       <div className="flex items-end justify-between gap-4">
         <div className="space-y-3">
@@ -127,7 +128,7 @@ function DayDetails({ day }: DayDetailsProps) {
     <div className="favorite-enter mt-4 rounded-[24px] border border-ink/6 bg-ink/3.5 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-semibold text-ink">{formatLongDate(day.date)}</p>
-        <span className="inline-flex items-center rounded-full border border-ink/6 bg-white/70 px-3 py-1 text-[11px] font-semibold text-ink/60">
+        <span className="inline-flex items-center rounded-full border border-ink/6 bg-white/70 px-3 py-1 text-[11px] font-semibold text-ink/60 dark:border-white/10 dark:bg-white/10">
           {info.label}
         </span>
       </div>
@@ -173,6 +174,7 @@ function HourlyForecast({
   readonly hourly: readonly HourlyForecastEntry[];
 }) {
   const hoursRef = useRef<HTMLDivElement>(null);
+  const isDark = useTheme() === "dark";
 
   if (hourly.length === 0) return null;
 
@@ -236,8 +238,8 @@ function HourlyForecast({
               role="listitem"
               className={`flex min-w-20 shrink-0 snap-start flex-col items-center gap-1.5 rounded-[20px] px-2.5 py-3.5 transition-colors sm:min-w-21.5 ${
                 isNow
-                  ? "bg-ink text-white shadow-[0_18px_32px_-20px_rgba(20,33,43,0.8)]"
-                  : "bg-white/55 text-ink hover:bg-white"
+                  ? "bg-ink text-white shadow-[0_18px_32px_-20px_rgba(20,33,43,0.8)] dark:bg-sky-600 dark:shadow-[0_18px_32px_-20px_rgba(2,132,199,0.6)]"
+                  : "bg-white/55 text-ink hover:bg-white dark:bg-white/5 dark:hover:bg-white/10"
               }`}
             >
               <span
@@ -250,7 +252,7 @@ function HourlyForecast({
               <WeatherIcon
                 kind={info.icon}
                 isDay={hour.isDay}
-                variant={isNow ? "onColor" : "onLight"}
+                variant={isNow || isDark ? "onColor" : "onLight"}
                 className="h-11 w-11"
               />
               <span className="text-[17px] font-semibold leading-none tracking-tight">
@@ -258,7 +260,7 @@ function HourlyForecast({
               </span>
               <span
                 className={`inline-flex items-center gap-0.5 text-[11px] font-semibold leading-none ${
-                  isNow ? "text-sky-200" : "text-sky-700/75"
+                  isNow ? "text-sky-200" : "text-sky-700/75 dark:text-sky-300"
                 }`}
               >
                 <DropletIcon className="h-3 w-3" />
@@ -278,6 +280,7 @@ function DailyForecastSection({
   readonly daily: readonly DailyForecast[];
 }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const isDark = useTheme() === "dark";
   const activeIndex = Math.min(selectedIndex, Math.max(daily.length - 1, 0));
   const selectedDay = daily[activeIndex];
 
@@ -310,8 +313,8 @@ function DailyForecastSection({
                 aria-pressed={isSelected}
                 className={`group relative flex flex-col rounded-[22px] border p-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 sm:p-4 ${
                   isSelected
-                    ? "border-ink bg-ink text-white shadow-[0_22px_42px_-24px_rgba(20,33,43,0.85)]"
-                    : "border-ink/6 bg-white/60 text-ink hover:-translate-y-0.5 hover:border-sky-300/80 hover:bg-white hover:shadow-[0_18px_35px_-24px_rgba(20,33,43,0.35)]"
+                    ? "border-ink bg-ink text-white shadow-[0_22px_42px_-24px_rgba(20,33,43,0.85)] dark:border-sky-400/50 dark:bg-sky-600 dark:shadow-[0_22px_42px_-24px_rgba(2,132,199,0.55)]"
+                    : "border-ink/6 bg-white/60 text-ink hover:-translate-y-0.5 hover:border-sky-300/80 hover:bg-white hover:shadow-[0_18px_35px_-24px_rgba(20,33,43,0.35)] dark:border-white/10 dark:bg-white/5 dark:hover:border-sky-400/50 dark:hover:bg-white/10 dark:hover:shadow-[0_18px_35px_-24px_rgba(0,0,0,0.6)]"
                 } ${
                   isLastOddItem ? "max-lg:col-span-2 lg:col-span-1" : ""
                 }`}
@@ -322,7 +325,9 @@ function DailyForecastSection({
                   </span>
                   <span
                     className={`shrink-0 text-[11px] font-medium ${
-                      isSelected ? "text-white/50" : "text-ink/40"
+                      isSelected
+                        ? "text-white/50 dark:text-white/75"
+                        : "text-ink/40"
                     }`}
                   >
                     {formatShortDate(day.date)}
@@ -332,7 +337,7 @@ function DailyForecastSection({
                 <span className="my-3 flex items-center justify-between gap-2">
                   <WeatherIcon
                     kind={info.icon}
-                    variant={isSelected ? "onColor" : "onLight"}
+                    variant={isSelected || isDark ? "onColor" : "onLight"}
                     className="h-11 w-11 shrink-0 sm:h-14 sm:w-14"
                   />
                   <span className="flex flex-col items-end gap-1.5">
@@ -341,7 +346,9 @@ function DailyForecastSection({
                     </span>
                     <span
                       className={`text-sm font-medium leading-none ${
-                        isSelected ? "text-white/50" : "text-ink/40"
+                        isSelected
+                          ? "text-white/50 dark:text-white/75"
+                          : "text-ink/40"
                       }`}
                     >
                       {formatTemperature(day.temperatureMin)}
@@ -352,14 +359,16 @@ function DailyForecastSection({
                 <span className="flex items-center justify-between gap-2">
                   <span
                     className={`text-[11px] font-medium ${
-                      isSelected ? "text-white/55" : "text-ink/45"
+                      isSelected
+                        ? "text-white/55 dark:text-white/80"
+                        : "text-ink/45"
                     }`}
                   >
                     Lluvia
                   </span>
                   <span
                     className={`inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold ${
-                      isSelected ? "text-sky-200" : "text-sky-700/75"
+                      isSelected ? "text-sky-200" : "text-sky-700/75 dark:text-sky-300"
                     }`}
                   >
                     <DropletIcon className="h-3 w-3" />
@@ -388,7 +397,7 @@ export function ForecastList({ weather, errorMessage }: ForecastListProps) {
   return (
     <section
       aria-labelledby="forecast-title"
-      className="rounded-[34px] border border-white/80 bg-white/70 p-5 shadow-card backdrop-blur-xl sm:p-8"
+      className="rounded-[34px] border border-white/80 bg-white/70 p-5 shadow-card backdrop-blur-xl sm:p-8 dark:border-white/10 dark:bg-slate-900/70"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
@@ -402,7 +411,7 @@ export function ForecastList({ weather, errorMessage }: ForecastListProps) {
             Lo que viene
           </h2>
         </div>
-        <span className="inline-flex items-center rounded-full border border-ink/8 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-ink/55">
+        <span className="inline-flex items-center rounded-full border border-ink/8 bg-white/60 px-3.5 py-1.5 text-xs font-semibold text-ink/55 dark:border-white/10 dark:bg-white/10">
           7 días
         </span>
       </div>
