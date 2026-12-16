@@ -1,6 +1,6 @@
 "use client"
 
-import { AlertIcon, MapPinIcon } from "@/components/icons"
+import { CircleAlert, MapPin } from "lucide-react"
 import { WeatherActions } from "@/components/weather/WeatherActions"
 import { WeatherBackdrop } from "@/components/weather/WeatherBackdrop"
 import { WeatherCurrent } from "@/components/weather/WeatherCurrent"
@@ -65,7 +65,7 @@ export function WeatherCard({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="hero-text-shadow flex items-start gap-1.5 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.18em] text-white/75 sm:items-center sm:text-[11px]">
-              <MapPinIcon className="mt-px h-3.5 w-3.5 shrink-0 sm:mt-0" />
+              <MapPin className="mt-px h-3.5 w-3.5 shrink-0 sm:mt-0" />
               <span className="line-clamp-2">{region}</span>
             </p>
             <h2
@@ -104,7 +104,7 @@ export function WeatherCard({
         {refreshNotice ? (
           <output className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200/25 bg-amber-300/15 px-3.5 py-2.5 text-xs font-medium text-amber-50 backdrop-blur-md">
             <span className="flex min-w-0 items-start gap-2">
-              <AlertIcon className="mt-px h-4 w-4 shrink-0 text-amber-200" />
+              <CircleAlert className="mt-px h-4 w-4 shrink-0 text-amber-200" />
               <span>{refreshNotice}</span>
             </span>
             <button

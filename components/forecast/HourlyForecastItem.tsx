@@ -1,6 +1,6 @@
-import { DropletIcon } from "@/components/icons"
-import { WeatherIcon } from "@/components/WeatherIcon"
+import { Droplet } from "lucide-react"
 import { formatClockTime, formatTemperature } from "@/lib/format"
+import { NIGHT_WEATHER_ICONS, WEATHER_ICONS } from "@/lib/weather-icons"
 import { getWeatherInfo } from "@/lib/weather-codes"
 import type { HourlyForecast as HourlyForecastEntry } from "@/types/weather"
 
@@ -17,6 +17,9 @@ export function HourlyForecastItem({
 }: HourlyForecastItemProps) {
   const info = getWeatherInfo(hour.weatherCode, hour.isDay)
   const rainChance = Math.round(hour.precipitationProbability)
+  const WeatherGlyph =
+    (hour.isDay ? undefined : NIGHT_WEATHER_ICONS[info.icon]) ??
+    WEATHER_ICONS[info.icon]
 
   return (
     <li
@@ -33,11 +36,8 @@ export function HourlyForecastItem({
       >
         {isNow ? "Ahora" : formatClockTime(hour.time)}
       </span>
-      <WeatherIcon
-        kind={info.icon}
-        isDay={hour.isDay}
-        variant={isNow || isDark ? "onColor" : "onLight"}
-        className="h-11 w-11"
+      <WeatherGlyph
+        className={`h-11 w-11 ${isNow || isDark ? "text-white" : "text-ink"}`}
       />
       <span className="text-[17px] font-semibold leading-none tracking-tight">
         {formatTemperature(hour.temperature)}
@@ -47,7 +47,7 @@ export function HourlyForecastItem({
           isNow ? "text-sky-200" : "text-sky-700/75 dark:text-sky-300"
         }`}
       >
-        <DropletIcon className="h-3 w-3" />
+        <Droplet className="h-3 w-3" />
         {rainChance}%
       </span>
     </li>

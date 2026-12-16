@@ -1,4 +1,4 @@
-import { PulseLogo } from "@/components/icons"
+import { PulseLogo } from "@/components/layout/PulseLogo"
 import { ThemeToggle } from "@/components/layout/ThemeToggle"
 import Link from "next/link"
 

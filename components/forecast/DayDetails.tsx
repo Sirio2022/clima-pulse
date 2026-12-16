@@ -1,12 +1,5 @@
 import { ForecastDetailItem } from "@/components/forecast/ForecastDetailItem"
-import {
-  DropletIcon,
-  SunIcon,
-  SunriseIcon,
-  SunsetIcon,
-  ThermometerIcon,
-  WindIcon
-} from "@/components/icons"
+import { Droplet, Sun, Sunrise, Sunset, Thermometer, Wind } from "lucide-react"
 import {
   formatClockTime,
   formatLongDate,
@@ -35,32 +28,32 @@ export function DayDetails({ day }: DayDetailsProps) {
       </div>
       <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3 lg:grid-cols-6">
         <ForecastDetailItem
-          icon={<ThermometerIcon className="h-4 w-4" />}
+          icon={<Thermometer className="h-4 w-4" />}
           label="Sensación"
           value={`${formatTemperature(day.apparentTemperatureMax)} / ${formatTemperature(day.apparentTemperatureMin)}`}
         />
         <ForecastDetailItem
-          icon={<SunriseIcon className="h-4 w-4" />}
+          icon={<Sunrise className="h-4 w-4" />}
           label="Amanecer"
           value={formatClockTime(day.sunrise)}
         />
         <ForecastDetailItem
-          icon={<SunsetIcon className="h-4 w-4" />}
+          icon={<Sunset className="h-4 w-4" />}
           label="Atardecer"
           value={formatClockTime(day.sunset)}
         />
         <ForecastDetailItem
-          icon={<SunIcon className="h-4 w-4" />}
+          icon={<Sun className="h-4 w-4" />}
           label="Índice UV"
           value={formatUvIndex(day.uvIndexMax)}
         />
         <ForecastDetailItem
-          icon={<WindIcon className="h-4 w-4" />}
+          icon={<Wind className="h-4 w-4" />}
           label="Viento máx."
           value={`${Math.round(day.windSpeedMax)} km/h`}
         />
         <ForecastDetailItem
-          icon={<DropletIcon className="h-4 w-4" />}
+          icon={<Droplet className="h-4 w-4" />}
           label="Lluvia"
           value={`${Math.round(day.precipitationProbabilityMax)}%`}
         />

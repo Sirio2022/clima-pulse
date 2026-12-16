@@ -1,10 +1,10 @@
-import { DropletIcon } from "@/components/icons"
-import { WeatherIcon } from "@/components/WeatherIcon"
+import { Droplet } from "lucide-react"
 import {
   formatDayLabel,
   formatShortDate,
   formatTemperature
 } from "@/lib/format"
+import { WEATHER_ICONS } from "@/lib/weather-icons"
 import { getWeatherInfo } from "@/lib/weather-codes"
 import type { DailyForecast } from "@/types/weather"
 
@@ -26,6 +26,7 @@ export function DayForecastCard({
   onSelect
 }: DayForecastCardProps) {
   const info = getWeatherInfo(day.weatherCode, true)
+  const WeatherGlyph = WEATHER_ICONS[info.icon]
   const isLastOddItem = index === totalDays - 1 && totalDays % 2 === 1
 
   return (
@@ -53,10 +54,10 @@ export function DayForecastCard({
       </span>
 
       <span className="my-3 flex items-center justify-between gap-2">
-        <WeatherIcon
-          kind={info.icon}
-          variant={isSelected || isDark ? "onColor" : "onLight"}
-          className="h-11 w-11 shrink-0 sm:h-14 sm:w-14"
+        <WeatherGlyph
+          className={`h-11 w-11 shrink-0 sm:h-14 sm:w-14 ${
+            isSelected || isDark ? "text-white" : "text-ink"
+          }`}
         />
         <span className="flex flex-col items-end gap-1.5">
           <span className="text-[22px] font-semibold leading-none tracking-[-0.03em]">
@@ -85,7 +86,7 @@ export function DayForecastCard({
             isSelected ? "text-sky-200" : "text-sky-700/75 dark:text-sky-300"
           }`}
         >
-          <DropletIcon className="h-3 w-3" />
+          <Droplet className="h-3 w-3" />
           {Math.round(day.precipitationProbabilityMax)}%
         </span>
       </span>

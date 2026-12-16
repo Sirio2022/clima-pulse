@@ -1,5 +1,5 @@
 import { HourlyForecastItem } from "@/components/forecast/HourlyForecastItem"
-import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useHourlyScroll } from "@/hooks/use-hourly-scroll"
 import { useTheme } from "@/lib/theme"
 import type { HourlyForecast as HourlyForecastEntry } from "@/types/weather"
@@ -33,7 +33,7 @@ export function HourlyForecast({ hourly }: HourlyForecastProps) {
             aria-label="Ver horas anteriores"
             className={SCROLL_BUTTON_CLASS}
           >
-            <ChevronLeftIcon className="h-4 w-4" />
+            <ChevronLeft className="h-4 w-4" />
           </button>
           <button
             type="button"
@@ -41,7 +41,7 @@ export function HourlyForecast({ hourly }: HourlyForecastProps) {
             aria-label="Ver horas siguientes"
             className={SCROLL_BUTTON_CLASS}
           >
-            <ChevronRightIcon className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>

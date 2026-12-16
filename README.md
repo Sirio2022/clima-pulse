@@ -2,6 +2,8 @@
 
 Aplicación del clima moderna, responsive y lista para desplegar en Vercel. Consulta el clima actual, el pronóstico por horas y de 7 días de cualquier ciudad del mundo usando la API gratuita de [Open-Meteo](https://open-meteo.com/), sin registro ni API keys.
 
+![Clima Pulse — vista principal con el clima actual de Madrid, el buscador y las ciudades favoritas](docs/preview.png)
+
 ## Características
 
 - **Buscador con autocompletado**: debounce, navegación con teclado (`↑`, `↓`, `Enter`, `Esc`), atajo `/` o `⌘/Ctrl + K` y sugerencias de ciudades populares.
@@ -94,8 +96,7 @@ components/
 ├── FavoriteCities.tsx        # Panel de favoritos
 ├── ForecastList.tsx          # Próximas 24 h + 7 días
 ├── WeatherCard.tsx           # Tarjeta principal de clima
-├── WeatherIcon.tsx           # Iconos SVG animados
-└── icons.tsx                 # Iconografía de interfaz
+└── WeatherIcon.tsx           # Iconos climáticos animados de la tarjeta principal
 lib/
 ├── api-client.ts             # Cliente tipado de las rutas internas
 ├── cities.ts                 # Ciudad por defecto y sugerencias
@@ -103,7 +104,8 @@ lib/
 ├── format.ts                 # Formateo de fechas, viento, UV, banderas...
 ├── guards.ts                 # Validaciones en tiempo de ejecución
 ├── open-meteo.ts             # Cliente de Open-Meteo (solo servidor)
-└── weather-codes.ts          # Códigos WMO → español, iconos y temas
+├── weather-codes.ts          # Códigos WMO → español, iconos y temas
+└── weather-icons.ts          # Mapeo de condiciones a iconos de lucide-react
 types/
 └── weather.ts                # Tipos compartidos
 ```

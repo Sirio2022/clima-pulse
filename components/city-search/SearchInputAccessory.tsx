@@ -1,6 +1,5 @@
 import { preventFocusLoss } from "@/components/city-search/helpers"
-import { XIcon } from "@/components/icons"
-
+import { X } from "lucide-react"
 interface SearchInputAccessoryProps {
   readonly isLoading: boolean
   readonly hasQuery: boolean
@@ -32,7 +31,7 @@ export function SearchInputAccessory({
         aria-label="Limpiar búsqueda"
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink/40 transition hover:bg-ink/6 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
       >
-        <XIcon className="h-4 w-4" />
+        <X className="h-4 w-4" />
       </button>
     )
   }

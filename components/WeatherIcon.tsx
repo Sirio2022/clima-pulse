@@ -14,7 +14,6 @@ interface WeatherIconProps {
 interface IconPalette {
   readonly cloud: string
   readonly cloudBack: string
-  readonly cloudShade: string
   readonly sun: string
   readonly sunBright: string
   readonly ray: string
@@ -30,7 +29,6 @@ const PALETTES: Readonly<Record<WeatherIconVariant, IconPalette>> = {
   onColor: {
     cloud: "#F8FBFF",
     cloudBack: "#D5E6F7",
-    cloudShade: "#BCD6EE",
     sun: "#FFD166",
     sunBright: "#FFE9AE",
     ray: "#FFD166",
@@ -44,7 +42,6 @@ const PALETTES: Readonly<Record<WeatherIconVariant, IconPalette>> = {
   onLight: {
     cloud: "#B2CFE9",
     cloudBack: "#CEE0F0",
-    cloudShade: "#8CB2D5",
     sun: "#F5B63C",
     sunBright: "#FFDD8A",
     ray: "#F5B63C",
@@ -94,7 +91,6 @@ interface CloudProps extends SceneProps {
   readonly y: number
   readonly scale: number
   readonly fill: string
-  readonly shade: string
   readonly delay?: number
 }
 
@@ -218,7 +214,7 @@ function Sparkle({ x, y, size, fill, delay = 0, animated }: SparkleProps) {
   )
 }
 
-function Cloud({ x, y, scale, fill, shade, animated, delay = 0 }: CloudProps) {
+function Cloud({ x, y, scale, fill, animated, delay = 0 }: CloudProps) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
       <g
@@ -231,15 +227,6 @@ function Cloud({ x, y, scale, fill, shade, animated, delay = 0 }: CloudProps) {
           <circle cx="134" cy="106" r="29" />
           <rect x="48" y="106" width="116" height="38" rx="19" />
         </g>
-        <rect
-          x="62"
-          y="124"
-          width="92"
-          height="14"
-          rx="7"
-          fill={shade}
-          opacity="0.5"
-        />
       </g>
     </g>
   )
@@ -389,7 +376,6 @@ function PartlyCloudyScene({
         y={24}
         scale={0.82}
         fill={palette.cloud}
-        shade={palette.cloudShade}
       />
     </>
   )
@@ -405,7 +391,6 @@ function CloudyScene({ palette, animated }: SceneRenderProps) {
         y={-28}
         scale={0.68}
         fill={palette.cloudBack}
-        shade={palette.cloudShade}
         delay={-2}
       />
       <Cloud
@@ -414,7 +399,6 @@ function CloudyScene({ palette, animated }: SceneRenderProps) {
         y={22}
         scale={0.84}
         fill={palette.cloud}
-        shade={palette.cloudShade}
       />
     </>
   )
@@ -431,7 +415,6 @@ function FogScene({ palette, animated }: SceneRenderProps) {
           y={-18}
           scale={0.74}
           fill={palette.cloud}
-          shade={palette.cloudShade}
         />
       </g>
       <FogLines {...scene} />
@@ -449,7 +432,6 @@ function DrizzleScene({ palette, animated }: SceneRenderProps) {
         y={-14}
         scale={0.8}
         fill={palette.cloud}
-        shade={palette.cloudShade}
       />
       <Drops {...scene} xs={[78, 98, 118]} yStart={118} length={7} />
     </>
@@ -466,7 +448,6 @@ function RainScene({ palette, animated }: SceneRenderProps) {
         y={-12}
         scale={0.82}
         fill={palette.cloud}
-        shade={palette.cloudShade}
       />
       <Drops {...scene} xs={[68, 90, 112, 134]} yStart={120} length={16} />
     </>
@@ -483,7 +464,6 @@ function SnowScene({ palette, animated }: SceneRenderProps) {
         y={-16}
         scale={0.82}
         fill={palette.cloud}
-        shade={palette.cloudShade}
       />
       <Snowflake {...scene} x={68} y={124} size={9} delay={0} />
       <Snowflake {...scene} x={98} y={146} size={11} delay={-1.05} />
@@ -502,7 +482,6 @@ function ThunderScene({ palette, animated }: SceneRenderProps) {
         y={-14}
         scale={0.84}
         fill={palette.cloudBack}
-        shade={palette.cloudShade}
       />
       <Drops {...scene} xs={[64, 140]} yStart={122} length={10} />
       <path

@@ -8,7 +8,7 @@ import {
   LoadingPanel,
   SuggestionPanel
 } from "@/components/city-search/SearchPanels"
-import { MapPinIcon } from "@/components/icons"
+import { MapPin } from "lucide-react"
 import type { CitySearchStatus } from "@/hooks/use-city-search"
 import { countryFlag } from "@/lib/format"
 import type { City } from "@/types/weather"
@@ -97,7 +97,7 @@ function ResultsList({
                   {secondary || "Ubicación"}
                 </span>
               </span>
-              <MapPinIcon
+              <MapPin
                 className={`h-4 w-4 shrink-0 ${
                   isActive ? "text-sky-200" : "text-ink/25"
                 }`}

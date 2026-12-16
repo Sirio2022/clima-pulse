@@ -1,5 +1,4 @@
-import { HeartIcon, RefreshIcon } from "@/components/icons"
-
+import { Heart, RefreshCw } from "lucide-react"
 interface WeatherActionsProps {
   readonly cityName: string
   readonly isFavorite: boolean
@@ -28,7 +27,7 @@ export function WeatherActions({
             : "border-white/25 bg-white/10 text-white hover:border-white/45 hover:bg-white/20"
         }`}
       >
-        <HeartIcon
+        <Heart
           className={`h-4.5 w-4.5 transition-transform duration-300 group-hover:scale-110 ${
             isFavorite ? "text-rose-500" : ""
           }`}
@@ -46,7 +45,7 @@ export function WeatherActions({
         title="Actualizar datos"
         className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:border-white/45 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/85 active:scale-95 disabled:cursor-wait disabled:opacity-60 sm:h-11 sm:w-11"
       >
-        <RefreshIcon
+        <RefreshCw
           className={`h-4.5 w-4.5 ${
             isRefreshing ? "animate-spin motion-reduce:animate-none" : ""
           }`}

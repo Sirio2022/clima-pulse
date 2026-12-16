@@ -1,4 +1,4 @@
-import { XIcon } from "@/components/icons"
+import { X } from "lucide-react"
 import { getCityRegion, getCitySubtitle } from "@/lib/cities"
 import { countryFlag } from "@/lib/format"
 import type { City } from "@/types/weather"
@@ -69,7 +69,7 @@ export function FavoriteCityItem({
               : "text-ink/35 hover:bg-rose-50 hover:text-rose-500 focus-visible:ring-rose-300 dark:hover:bg-rose-500/15 dark:hover:text-rose-300 dark:focus-visible:ring-rose-400/70"
           }`}
         >
-          <XIcon className="h-4 w-4" />
+          <X className="h-4 w-4" />
         </button>
       </div>
     </li>

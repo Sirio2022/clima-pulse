@@ -2,7 +2,7 @@
 
 import { FavoriteCityItem } from "@/components/favorites/FavoriteCityItem"
 import { FavoritesEmptyState } from "@/components/favorites/FavoritesEmptyState"
-import { LockIcon } from "@/components/icons"
+import { Lock } from "lucide-react"
 import type { City } from "@/types/weather"
 
 interface FavoriteCitiesProps {
@@ -68,7 +68,7 @@ export function FavoriteCities({
       )}
 
       <p className="mt-auto flex items-center gap-2 pt-5 text-xs text-ink/45">
-        <LockIcon className="h-3.5 w-3.5 shrink-0" />
+        <Lock className="h-3.5 w-3.5 shrink-0" />
         Se guardan solo en este dispositivo.
       </p>
     </section>
