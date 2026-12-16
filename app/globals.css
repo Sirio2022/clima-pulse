@@ -1,26 +1,302 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-cream: #f4f1e9;
+  --color-ink: #14212b;
+  --color-pulse-blue: #1f6fd6;
+  --color-pulse-sky: #58b7f0;
+  --color-pulse-sun: #ffd166;
+  --shadow-card: 0 30px 70px -42px rgba(20, 33, 43, 0.42),
+    0 2px 10px -4px rgba(20, 33, 43, 0.06);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: rgba(47, 139, 230, 0.22);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Fondo ambiental ---------- */
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(92px);
+  transition: background-color 900ms ease;
+  will-change: background-color;
+}
+
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(20, 33, 43, 0.15) 1px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(215deg, black 0%, transparent 70%);
+  mask-image: linear-gradient(215deg, black 0%, transparent 70%);
+}
+
+/* ---------- Tarjeta principal ---------- */
+
+.weather-surface {
+  background:
+    radial-gradient(
+      120% 95% at 100% 0%,
+      var(--wx-glow, rgba(255, 255, 255, 0.22)) 0%,
+      transparent 58%
+    ),
+    linear-gradient(
+      138deg,
+      var(--wx-from, #144fb5) 0%,
+      var(--wx-via, #2c86e3) 52%,
+      var(--wx-to, #58b5ee) 100%
+    );
+  box-shadow: 0 40px 90px -44px var(--wx-shadow, rgba(20, 79, 181, 0.6));
+  transition: box-shadow 600ms ease;
+}
+
+.weather-texture {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.3) 0.7px,
+    transparent 0.7px
+  );
+  background-size: 6px 6px;
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(155deg, black 0%, transparent 58%);
+  mask-image: linear-gradient(155deg, black 0%, transparent 58%);
+}
+
+.hero-text-shadow {
+  text-shadow: 0 1px 18px rgba(6, 18, 38, 0.25);
+}
+
+/* ---------- Scrollbars discretas ---------- */
+
+.forecast-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 33, 43, 0.18) transparent;
+}
+
+.forecast-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.forecast-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.forecast-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 33, 43, 0.16);
+  border-radius: 999px;
+}
+
+.favorites-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 33, 43, 0.16) transparent;
+}
+
+.favorites-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.favorites-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.favorites-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 33, 43, 0.16);
+  border-radius: 999px;
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes wx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wx-cloud-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes wx-drop-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+}
+
+@keyframes wx-snow-fall {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes wx-bolt-flash {
+  0%,
+  68%,
+  86%,
+  100% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.35;
+  }
+  80% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes wx-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes wx-drift {
+  0%,
+  100% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes wx-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wx-spin {
+  transform-box: view-box;
+  animation: wx-spin 36s linear infinite;
+}
+
+.wx-cloud {
+  animation: wx-cloud-bob 6.5s ease-in-out infinite;
+}
+
+.wx-drop {
+  animation: wx-drop-fall 1.35s ease-in infinite;
+}
+
+.wx-snow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wx-snow-fall 3.2s ease-in-out infinite;
+}
+
+.wx-bolt {
+  animation: wx-bolt-flash 4.2s ease-in-out infinite;
+}
+
+.wx-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wx-twinkle 3.4s ease-in-out infinite;
+}
+
+.wx-drift {
+  animation: wx-drift 5.2s ease-in-out infinite;
+}
+
+.wx-float {
+  will-change: transform;
+  backface-visibility: hidden;
+  animation: wx-float 7s ease-in-out infinite;
+}
+
+.favorite-enter {
+  animation: rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .wx-spin,
+  .wx-cloud,
+  .wx-drop,
+  .wx-snow,
+  .wx-bolt,
+  .wx-twinkle,
+  .wx-drift,
+  .wx-float,
+  .favorite-enter {
+    animation: none !important;
+  }
+
+  .ambient-orb,
+  .weather-surface {
+    transition: none;
+  }
 }

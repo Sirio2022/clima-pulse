@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Clima Pulse
 
-## Getting Started
+Aplicación del clima moderna, responsive y lista para desplegar en Vercel. Consulta el clima actual, el pronóstico por horas y de 7 días de cualquier ciudad del mundo usando la API gratuita de [Open-Meteo](https://open-meteo.com/), sin registro ni API keys.
 
-First, run the development server:
+## Características
+
+- **Buscador con autocompletado**: debounce, navegación con teclado (`↑`, `↓`, `Enter`, `Esc`), atajo `/` o `⌘/Ctrl + K` y sugerencias de ciudades populares.
+- **Tarjeta de clima dinámica**: temperatura, sensación térmica, condición, presión, humedad, viento, rachas y probabilidad de lluvia. La paleta, el fondo y la animación del icono cambian según el clima y si es de día o de noche.
+- **Pronóstico**: próximas 24 horas con carrusel horizontal y pronóstico de 7 días seleccionable con detalles (sensación, amanecer, atardecer, índice UV, viento y lluvia).
+- **Favoritos en `localStorage`**: guarda, quita y abre ciudades guardadas. Se sincronizan entre pestañas del mismo navegador.
+- **Estados completos**: carga con skeletons, errores con reintento, aviso si falla una actualización y respeto por `prefers-reduced-motion`.
+- **Diseño responsive**: pensado para móvil, tablet y escritorio, con Tailwind CSS v4.
+- **TypeScript estricto** y alias `@/*` para todos los imports internos.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org/) (App Router, Route Handlers, Cache Components)
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/) en modo estricto
+- [Tailwind CSS v4](https://tailwindcss.com/) con `@tailwindcss/turbopack`
+- [Open-Meteo](https://open-meteo.com/) — Geocoding API + Forecast API
+
+## Empezar en local
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000). No hace falta configurar variables de entorno ni claves.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando | Descripción |
+| --- | --- |
+| `pnpm dev` | Servidor de desarrollo |
+| `pnpm build` | Build de producción |
+| `pnpm start` | Servidor de producción |
+| `pnpm lint` | ESLint |
 
-## Learn More
+## API interna
 
-To learn more about Next.js, take a look at the following resources:
+La app nunca llama a Open-Meteo desde el navegador: lo hace a través de dos Route Handlers que normalizan y validan la respuesta.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### `GET /api/geocode?q={ciudad}`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Busca ciudades por nombre (mínimo 2 caracteres) y devuelve hasta 8 resultados normalizados.
 
-## Deploy on Vercel
+```bash
+curl "http://localhost:3000/api/geocode?q=Valencia"
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```json
+{
+  "results": [
+    {
+      "id": 2509954,
+      "name": "Valencia",
+      "latitude": 39.47391,
+      "longitude": -0.37966,
+      "country": "España",
+      "countryCode": "ES",
+      "admin1": "Comunidad Valenciana",
+      "timezone": "Europe/Madrid"
+    }
+  ]
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### `GET /api/weather?lat={latitud}&lon={longitud}`
+
+Obtiene el clima actual, las próximas 24 horas y el pronóstico diario de 7 días. Incluye `timezone=auto` para que las horas y los días se muestren en la zona horaria de la ciudad.
+
+```bash
+curl "http://localhost:3000/api/weather?lat=40.4165&lon=-3.7026"
+```
+
+Errores: ambos endpoints devuelven `{ "error": "..." }` con un código HTTP adecuado (`400` para parámetros inválidos, `502`/`503`/`504` para fallos de Open-Meteo).
+
+## Estructura
+
+```text
+app/
+├── api/
+│   ├── geocode/route.ts      # Proxy + normalización del geocoding
+│   └── weather/route.ts      # Proxy + normalización del pronóstico
+├── globals.css               # Tailwind, tema visual y animaciones
+├── icon.svg                  # Favicon de Clima Pulse
+├── layout.tsx                # Fuentes, metadatos y layout raíz
+└── page.tsx                  # Composición de la pantalla principal
+components/
+├── CitySearch.tsx            # Buscador con autocompletado y teclado
+├── FavoriteCities.tsx        # Panel de favoritos
+├── ForecastList.tsx          # Próximas 24 h + 7 días
+├── WeatherCard.tsx           # Tarjeta principal de clima
+├── WeatherIcon.tsx           # Iconos SVG animados
+└── icons.tsx                 # Iconografía de interfaz
+lib/
+├── api-client.ts             # Cliente tipado de las rutas internas
+├── cities.ts                 # Ciudad por defecto y sugerencias
+├── favorites.ts              # Store de favoritos con useSyncExternalStore
+├── format.ts                 # Formateo de fechas, viento, UV, banderas...
+├── guards.ts                 # Validaciones en tiempo de ejecución
+├── open-meteo.ts             # Cliente de Open-Meteo (solo servidor)
+└── weather-codes.ts          # Códigos WMO → español, iconos y temas
+types/
+└── weather.ts                # Tipos compartidos
+```
+
+## Favoritos
+
+Se guardan en `localStorage` bajo la clave `clima-pulse:favorites:v1`. El estado se lee con `useSyncExternalStore` para evitar desajustes de hidratación, se valida al cargarlo y se sincroniza entre pestañas mediante el evento `storage`.
+
+## Desplegar en Vercel
+
+1. Sube el repositorio a GitHub, GitLab o Bitbucket.
+2. En [Vercel](https://vercel.com/new), importa el proyecto. Vercel detecta Next.js automáticamente.
+3. No agregues variables de entorno: la app funciona sin API keys.
+4. Despliega. Las rutas `/api/geocode` y `/api/weather` se ejecutan como funciones de Vercel y las respuestas incluyen cabeceras `Cache-Control` para aliviar la carga sobre Open-Meteo.
+
+## Créditos
+
+Datos meteorológicos y geocodificación proporcionados por [Open-Meteo](https://open-meteo.com/). Su plan gratuito está pensado para uso no comercial; revisa sus [términos](https://open-meteo.com/en/terms) antes de usarlo comercialmente.

@@ -1,0 +1,20 @@
+src/
+├── app/
+│   ├── api/
+│   │   ├── geocode/
+│   │   │   └── route.ts
+│   │   └── weather/
+│   │       └── route.ts
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── CitySearch.tsx
+│   ├── FavoriteCities.tsx
+│   ├── ForecastList.tsx
+│   └── WeatherCard.tsx
+├── lib/
+│   ├── open-meteo.ts
+│   └── weather-codes.ts
+└── types/
+    └── weather.ts
