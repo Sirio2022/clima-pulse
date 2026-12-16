@@ -31,7 +31,11 @@ export default function HomePage() {
       <div className="relative z-10 flex min-h-screen flex-col">
         <SiteHeader />
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 focus:outline-none sm:px-6 sm:pb-16 lg:px-8"
+        >
           <HeroSection onSelectCity={selectCity} />
           <WeatherOverview
             city={city}
