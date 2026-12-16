@@ -54,23 +54,28 @@ const PALETTES: Readonly<Record<WeatherIconVariant, IconPalette>> = {
   }
 }
 
-interface SceneProps {
+interface BasicSceneProps {
   readonly palette: IconPalette
   readonly animated: boolean
 }
 
-interface SceneRenderProps extends SceneProps {
+interface IconSceneProps {
+  readonly palette: IconPalette
+  readonly animated: boolean
   readonly isDay: boolean
   readonly maskId: string
 }
 
-interface SunProps extends SceneProps {
+interface SunProps {
+  readonly palette: IconPalette
+  readonly animated: boolean
   readonly cx: number
   readonly cy: number
   readonly radius: number
 }
 
-interface MoonProps extends SceneProps {
+interface MoonProps {
+  readonly palette: IconPalette
   readonly cx?: number
   readonly cy?: number
   readonly radius?: number
@@ -86,7 +91,8 @@ interface SparkleProps {
   readonly animated: boolean
 }
 
-interface CloudProps extends SceneProps {
+interface CloudProps {
+  readonly animated: boolean
   readonly x: number
   readonly y: number
   readonly scale: number
@@ -94,13 +100,17 @@ interface CloudProps extends SceneProps {
   readonly delay?: number
 }
 
-interface DropsProps extends SceneProps {
+interface DropsProps {
+  readonly palette: IconPalette
+  readonly animated: boolean
   readonly xs: readonly number[]
   readonly yStart: number
   readonly length: number
 }
 
-interface SnowflakeProps extends SceneProps {
+interface SnowflakeProps {
+  readonly palette: IconPalette
+  readonly animated: boolean
   readonly x: number
   readonly y: number
   readonly size: number
@@ -273,7 +283,7 @@ function Snowflake({ x, y, size, delay, palette, animated }: SnowflakeProps) {
   )
 }
 
-function FogLines({ palette, animated }: SceneProps) {
+function FogLines({ palette, animated }: BasicSceneProps) {
   return (
     <g>
       {FOG_LINES.map((line) => (
@@ -294,12 +304,12 @@ function FogLines({ palette, animated }: SceneProps) {
   )
 }
 
-function ClearScene({ palette, animated, isDay, maskId }: SceneRenderProps) {
-  const scene: SceneProps = { palette, animated }
+function ClearScene({ palette, animated, isDay, maskId }: IconSceneProps) {
+  const scene: BasicSceneProps = { palette, animated }
   if (!isDay) {
     return (
       <>
-        <Moon {...scene} maskId={maskId} />
+        <Moon palette={palette} maskId={maskId} />
         <Sparkle
           {...scene}
           x={58}
@@ -343,15 +353,15 @@ function PartlyCloudyScene({
   animated,
   isDay,
   maskId
-}: SceneRenderProps) {
-  const scene: SceneProps = { palette, animated }
+}: IconSceneProps) {
+  const scene: BasicSceneProps = { palette, animated }
   return (
     <>
       {isDay ? (
         <Sun {...scene} cx={76} cy={78} radius={28} />
       ) : (
         <>
-          <Moon {...scene} cx={72} cy={76} radius={28} maskId={maskId} />
+          <Moon palette={palette} cx={72} cy={76} radius={28} maskId={maskId} />
           <Sparkle
             {...scene}
             x={146}
@@ -371,7 +381,7 @@ function PartlyCloudyScene({
         </>
       )}
       <Cloud
-        {...scene}
+        animated={animated}
         x={20}
         y={24}
         scale={0.82}
@@ -381,12 +391,11 @@ function PartlyCloudyScene({
   )
 }
 
-function CloudyScene({ palette, animated }: SceneRenderProps) {
-  const scene: SceneProps = { palette, animated }
+function CloudyScene({ palette, animated }: BasicSceneProps) {
   return (
     <>
       <Cloud
-        {...scene}
+        animated={animated}
         x={-8}
         y={-28}
         scale={0.68}
@@ -394,7 +403,7 @@ function CloudyScene({ palette, animated }: SceneRenderProps) {
         delay={-2}
       />
       <Cloud
-        {...scene}
+        animated={animated}
         x={10}
         y={22}
         scale={0.84}
@@ -404,30 +413,24 @@ function CloudyScene({ palette, animated }: SceneRenderProps) {
   )
 }
 
-function FogScene({ palette, animated }: SceneRenderProps) {
-  const scene: SceneProps = { palette, animated }
+function FogScene({ palette, animated }: BasicSceneProps) {
+  const scene: BasicSceneProps = { palette, animated }
   return (
     <>
       <g opacity="0.94">
-        <Cloud
-          {...scene}
-          x={22}
-          y={-18}
-          scale={0.74}
-          fill={palette.cloud}
-        />
+        <Cloud {...scene} x={22} y={-18} scale={0.74} fill={palette.cloud} />
       </g>
       <FogLines {...scene} />
     </>
   )
 }
 
-function DrizzleScene({ palette, animated }: SceneRenderProps) {
-  const scene: SceneProps = { palette, animated }
+function DrizzleScene({ palette, animated }: BasicSceneProps) {
+  const scene: BasicSceneProps = { palette, animated }
   return (
     <>
       <Cloud
-        {...scene}
+        animated={animated}
         x={14}
         y={-14}
         scale={0.8}
@@ -438,12 +441,12 @@ function DrizzleScene({ palette, animated }: SceneRenderProps) {
   )
 }
 
-function RainScene({ palette, animated }: SceneRenderProps) {
-  const scene: SceneProps = { palette, animated }
+function RainScene({ palette, animated }: BasicSceneProps) {
+  const scene: BasicSceneProps = { palette, animated }
   return (
     <>
       <Cloud
-        {...scene}
+        animated={animated}
         x={12}
         y={-12}
         scale={0.82}
@@ -454,12 +457,12 @@ function RainScene({ palette, animated }: SceneRenderProps) {
   )
 }
 
-function SnowScene({ palette, animated }: SceneRenderProps) {
-  const scene: SceneProps = { palette, animated }
+function SnowScene({ palette, animated }: BasicSceneProps) {
+  const scene: BasicSceneProps = { palette, animated }
   return (
     <>
       <Cloud
-        {...scene}
+        animated={animated}
         x={12}
         y={-16}
         scale={0.82}
@@ -472,12 +475,12 @@ function SnowScene({ palette, animated }: SceneRenderProps) {
   )
 }
 
-function ThunderScene({ palette, animated }: SceneRenderProps) {
-  const scene: SceneProps = { palette, animated }
+function ThunderScene({ palette, animated }: BasicSceneProps) {
+  const scene: BasicSceneProps = { palette, animated }
   return (
     <>
       <Cloud
-        {...scene}
+        animated={animated}
         x={10}
         y={-14}
         scale={0.84}
@@ -497,7 +500,7 @@ function ThunderScene({ palette, animated }: SceneRenderProps) {
 }
 
 const SCENES: Readonly<
-  Record<WeatherIconName, (props: SceneRenderProps) => ReactNode>
+  Record<WeatherIconName, (props: IconSceneProps) => ReactNode>
 > = {
   clear: ClearScene,
   "partly-cloudy": PartlyCloudyScene,
