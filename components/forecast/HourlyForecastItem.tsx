@@ -19,8 +19,7 @@ export function HourlyForecastItem({
   const rainChance = Math.round(hour.precipitationProbability)
 
   return (
-    <div
-      role="listitem"
+    <li
       className={`flex min-w-20 shrink-0 snap-start flex-col items-center gap-1.5 rounded-[20px] px-2.5 py-3.5 transition-colors sm:min-w-21.5 ${
         isNow
           ? "bg-ink text-white shadow-[0_18px_32px_-20px_rgba(20,33,43,0.8)] dark:bg-sky-600 dark:shadow-[0_18px_32px_-20px_rgba(2,132,199,0.6)]"
@@ -51,6 +50,6 @@ export function HourlyForecastItem({
         <DropletIcon className="h-3 w-3" />
         {rainChance}%
       </span>
-    </div>
+    </li>
   )
 }

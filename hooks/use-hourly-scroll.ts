@@ -6,7 +6,7 @@ const HOURS_SCROLL_STEP = 280
 const HOURS_SCROLL_RATIO = 0.7
 
 export function useHourlyScroll() {
-  const scrollRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLUListElement>(null)
 
   const scrollByDirection = (direction: 1 | -1) => {
     const container = scrollRef.current

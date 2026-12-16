@@ -19,23 +19,22 @@ export function DailyForecastSection({ daily }: DailyForecastSectionProps) {
     <>
       <DailyForecastSectionHeader />
 
-      <div
-        role="group"
-        aria-label="Pronóstico diario"
-        className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7"
-      >
-        {daily.map((day, index) => (
-          <DayForecastCard
-            key={day.date}
-            day={day}
-            index={index}
-            totalDays={daily.length}
-            isSelected={index === activeIndex}
-            isDark={isDark}
-            onSelect={() => setSelectedIndex(index)}
-          />
-        ))}
-      </div>
+      <fieldset className="mt-4 min-w-0 border-0 p-0">
+        <legend className="sr-only">Pronóstico diario</legend>
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+          {daily.map((day, index) => (
+            <DayForecastCard
+              key={day.date}
+              day={day}
+              index={index}
+              totalDays={daily.length}
+              isSelected={index === activeIndex}
+              isDark={isDark}
+              onSelect={() => setSelectedIndex(index)}
+            />
+          ))}
+        </div>
+      </fieldset>
 
       {selectedDay ? <DayDetails day={selectedDay} /> : null}
     </>

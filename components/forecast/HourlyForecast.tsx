@@ -46,9 +46,8 @@ export function HourlyForecast({ hourly }: HourlyForecastProps) {
         </div>
       </div>
 
-      <div
+      <ul
         ref={scrollRef}
-        role="list"
         aria-label="Pronóstico por hora"
         className="forecast-scroll -mx-1 mt-3 flex snap-x gap-2 overflow-x-auto px-1 pb-3"
       >
@@ -60,7 +59,7 @@ export function HourlyForecast({ hourly }: HourlyForecastProps) {
             isDark={isDark}
           />
         ))}
-      </div>
+      </ul>
     </div>
   )
 }
